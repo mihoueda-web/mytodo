@@ -31,21 +31,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Gantt Chart Elements
     const startDateInput = document.getElementById('start-date-input');
-    const listViewBtn = document.getElementById('list-view-btn');
-    const ganttViewBtn = document.getElementById('gantt-view-btn');
-    const taskSections = document.querySelector('.task-sections');
-    const ganttView = document.getElementById('gantt-view');
-    const ganttChartContainer = document.getElementById('gantt-chart-container');
-    const ganttLabel = document.getElementById('gantt-week-label'); // Renamed label
-    const prevBtn = document.getElementById('prev-btn');
-    const nextBtn = document.getElementById('next-btn');
-    const weekViewBtn = document.getElementById('week-view-btn');
-    const monthViewBtn = document.getElementById('month-view-btn');
-    const filterTasksBtn = document.getElementById('filter-tasks-btn');
-    const filterModal = document.getElementById('filter-modal');
-    const filterTaskList = document.getElementById('filter-task-list');
-    const closeFilterBtn = document.getElementById('close-filter');
-    const fitViewBtn = document.getElementById('fit-view-btn');
+    // Gantt Chart Elements (Removed from HTML)
+    // const listViewBtn = document.getElementById('list-view-btn');
+    // const ganttViewBtn = document.getElementById('gantt-view-btn');
+    // const ganttView = document.getElementById('gantt-view');
+    // const ganttChartContainer = document.getElementById('gantt-chart-container');
+    // const ganttLabel = document.getElementById('gantt-week-label');
+    // const prevBtn = document.getElementById('prev-btn');
+    // const nextBtn = document.getElementById('next-btn');
+    // const weekViewBtn = document.getElementById('week-view-btn');
+    // const monthViewBtn = document.getElementById('month-view-btn');
+    // const filterTasksBtn = document.getElementById('filter-tasks-btn');
+    // const filterModal = document.getElementById('filter-modal');
+    // const filterTaskList = document.getElementById('filter-task-list');
+    // const closeFilterBtn = document.getElementById('close-filter');
+    // const fitViewBtn = document.getElementById('fit-view-btn');
 
     // Gantt State
     let currentWeekOffset = 0;

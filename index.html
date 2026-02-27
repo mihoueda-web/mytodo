@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium ToDo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <main class="app-container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1><span class="rabbit-decoration">🐰</span> My Tasks</h1>
+                    <div class="header-meta">
+                        <p id="current-date">Thinking about the future...</p>
+                        <div id="countdown-container" class="countdown-container">
+                            定時(18:30)まであと <span id="countdown-timer">--:--:--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <section class="input-section">
+            <div class="input-group">
+                <input type="text" id="task-input" placeholder="新しいタスクを入力..." autocomplete="off">
+                <div class="priority-selector">
+                    <button class="priority-btn active" data-priority="none">---</button>
+                    <button class="priority-btn" data-priority="high">🔥 重要</button>
+                    <button class="priority-btn" data-priority="someday">⭐ いつか</button>
+                </div>
+                <div class="date-row">
+                    <div class="date-input-wrapper">
+                        <label for="start-date-input">開始日</label>
+                        <input type="date" id="start-date-input">
+                    </div>
+                    <div class="date-input-wrapper">
+                        <label for="date-input">終了日</label>
+                        <input type="date" id="date-input">
+                    </div>
+                </div>
+                <input type="text" id="memo-input" placeholder="メモ（任意）" autocomplete="off">
+                <button id="add-btn"><i class="fa-solid fa-plus"></i></button>
+            </div>
+        </section>
+
+        <!-- Import Section -->
+        <section class="import-section">
+            <div id="drop-zone" class="drop-zone">
+                <i class="fa-solid fa-file-import"></i>
+                <p>Obsidianのメモをここにドロップ<br><span class="sub-text">未完了タスク(- [ ])のみ読み込みます</span></p>
+            </div>
+        </section>
+
+        <div class="pomodoro-section">
+            <div class="pomo-wrapper">
+                <button id="pomo-btn" class="pomo-btn">
+                    <i class="fa-solid fa-stopwatch"></i>
+                    <span class="pomo-btn-text">うさぎとポモドーロ</span>
+                </button>
+                <div id="pomo-display" class="pomo-display">25:00</div>
+            </div>
+        </div>
+
+        <div class="task-sections">
+            <section class="task-list-container">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-sun status-icon today"></i> 今日やるべきこと</h2>
+                    <div class="progress-container">
+                        <div class="progress-text" id="progress-text">0%</div>
+                        <div class="progress-track-wrapper">
+                            <div class="rabbit-icon" id="rabbit-icon">
+                                <span class="rabbit-visual">🐇</span>
+                                <div class="rabbit-message" id="rabbit-message"></div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="today-list" class="task-list">
+                    <!-- Tasks will act here -->
+                </div>
+            </section>
+
+            <section class="task-list-container">
+                <h2><i class="fa-solid fa-calendar-days status-icon upcoming"></i> 今後のタスク</h2>
+                <div id="upcoming-list" class="task-list">
+                    <!-- Tasks will act here -->
+                </div>
+            </section>
+
+            <section class="task-list-container completed-section">
+                <h2><i class="fa-solid fa-check-circle status-icon completed"></i> 完了済み</h2>
+                <div id="completed-list" class="task-list">
+                    <!-- Tasks will act here -->
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <!-- Completion Popup -->
+    <div id="completion-popup" class="popup hidden">
+        <div class="popup-content">
+            <i class="fa-solid fa-crown"></i>
+            <h3>Mission Complete!</h3>
+            <p>今日もおつかれさまでした！</p>
+            <button id="close-popup-btn">Close</button>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <h3><i class="fa-solid fa-triangle-exclamation"></i> 確認</h3>
+            <p>本当にこのタスクを削除しますか？</p>
+            <div class="modal-actions">
+                <button id="cancel-delete" class="cancel-btn">キャンセル</button>
+                <button id="confirm-delete" class="delete-confirm-btn">削除する</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

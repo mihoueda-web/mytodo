@@ -54,10 +54,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Persistent Completion Flag
     const todayStr = new Date().toISOString().split('T')[0];
-    let hasShownCompletionToday = localStorage.getItem('lastCompletionShownDate') === todayStr;
+    let hasShownCompletionToday = false;
+    try {
+        hasShownCompletionToday = localStorage.getItem('lastCompletionShownDate') === todayStr;
+    } catch (e) {
+        console.warn("localStorage access failed:", e);
+    }
 
     let isInitialLoad = true;
-    let visibleGanttTaskIds = JSON.parse(localStorage.getItem('premiumGanttVisibleTasks')) || null;
+    let visibleGanttTaskIds = null;
+    try {
+        visibleGanttTaskIds = JSON.parse(localStorage.getItem('premiumGanttVisibleTasks')) || null;
+    } catch (e) {
+        console.warn("Failed to parse visibleGanttTaskIds:", e);
+    }
 
     // Set today's date in header
     const today = new Date();
@@ -106,39 +116,55 @@ document.addEventListener('DOMContentLoaded', () => {
     isInitialLoad = false;
 
     // Event Listeners
-    addBtn.addEventListener('click', addTask);
-    taskInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') addTask();
-    });
+    if (addBtn) addBtn.addEventListener('click', addTask);
+    if (taskInput) {
+        taskInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addTask();
+        });
+    }
 
     // Drag & Drop Import Listeners
-    dropZone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropZone.classList.add('dragover');
-    });
+    if (dropZone) {
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('dragover');
+        });
 
-    dropZone.addEventListener('dragleave', () => {
-        dropZone.classList.remove('dragover');
-    });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('dragover');
+        });
 
-    dropZone.addEventListener('drop', handleFileDrop);
+        dropZone.addEventListener('drop', handleFileDrop);
+    }
 
     // View Toggle Listeners (Removed for now as buttons are not in HTML)
     // listViewBtn.addEventListener('click', () => switchView('list'));
     // ganttViewBtn.addEventListener('click', () => switchView('gantt'));
 
     // Rabbit Click Event
-    rabbitIcon.addEventListener('click', showRabbitMessage);
+    if (rabbitIcon) rabbitIcon.addEventListener('click', showRabbitMessage);
 
     // Initial check: If already 100% on load, don't show popup later
     // but only after first render
 
     // Completion Popup Close Listener
-    closePopupBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeCompletionPopup();
-    });
+    if (closePopupBtn) {
+        closePopupBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeCompletionPopup();
+        });
+    }
+
     const pomoBtn = document.getElementById('pomo-btn');
+    if (pomoBtn) {
+        pomoBtn.addEventListener('click', () => {
+            if (pomoTimer) {
+                stopPomo();
+            } else {
+                startPomo();
+            }
+        });
+    }
     const pomoDisplay = document.getElementById('pomo-display');
     let pomoTimer = null;
     let pomoSeconds = 25 * 60;

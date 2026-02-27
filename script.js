@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const completionPopup = document.getElementById('completion-popup');
     const closePopupBtn = document.getElementById('close-popup-btn');
     const memoInput = document.getElementById('memo-input');
+    const pomoBtn = document.getElementById('pomo-btn');
+    const pomoDisplay = document.getElementById('pomo-display');
 
     // Modal Elements
     const deleteModal = document.getElementById('delete-modal');
@@ -103,6 +105,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return updated;
     });
 
+    const saveVisibleTasks = () => {
+        localStorage.setItem('premiumGanttVisibleTasks', JSON.stringify(visibleGanttTaskIds));
+    };
+
     // Initialize visible tasks if first time
     if (visibleGanttTaskIds === null) {
         visibleGanttTaskIds = tasks.map(t => t.id);
@@ -111,8 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     saveTasks(); // Save migrated data
 
-    // Initialize
-    renderTasks();
+    // Note: renderTasks and other initializations moved to the end
     isInitialLoad = false;
 
     // Event Listeners
@@ -155,7 +160,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const pomoBtn = document.getElementById('pomo-btn');
+    let pomoTimer = null;
+    let pomoSeconds = 25 * 60;
+    let isWorkSession = false;
+
     if (pomoBtn) {
         pomoBtn.addEventListener('click', () => {
             if (pomoTimer) {
@@ -165,18 +173,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    const pomoDisplay = document.getElementById('pomo-display');
-    let pomoTimer = null;
-    let pomoSeconds = 25 * 60;
-    let isWorkSession = false;
-
-    pomoBtn.addEventListener('click', () => {
-        if (pomoTimer) {
-            stopPomo();
-        } else {
-            startPomo();
-        }
-    });
 
     function startPomo() {
         pomoTimer = setInterval(updatePomo, 1000);
@@ -547,11 +543,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Event Listeners for Popup (Attach once)
-    closePopupBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeCompletionPopup();
-    });
 
     function playSuccessSound() {
         // Simple 2-tone chime
@@ -705,9 +696,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Initialize New Features
-    startCountdown();
-    checkAndAddDailyTask();
+    // Moved to the end of DOMContentLoaded
 
     function createTaskElement(task) {
         const div = document.createElement('div');
@@ -844,5 +833,16 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;")
             .replace(/'/g, "&#039;");
+    }
+
+    // Final Initialization
+    try {
+        console.log("Final initialization starting...");
+        renderTasks();
+        startCountdown();
+        checkAndAddDailyTask();
+        console.log("Initialization complete!");
+    } catch (e) {
+        console.error("Critical error during initialization:", e);
     }
 });
